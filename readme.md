@@ -32,7 +32,7 @@ To get this project running locally, follow these steps:
 
 3. **Install Package Manager**
 
-    <p>I'd prefer chocolatey as my package manager, you can use whatever you have and perform the installation with equivalent command</p>
+    <p>I'd prefer chocolatey as my package manager, you can use whatever you have and perform the installation with equivalent command.</p>
 
 
 4. **Install Magick and Tesseract-OCR**

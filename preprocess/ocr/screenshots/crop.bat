@@ -1,5 +1,5 @@
 @echo off
-set "folder=preprocess\ocr\screenshots"
+set "folder=cropped"
 
 if not exist "%folder%\" (
     mkdir "%folder%"
