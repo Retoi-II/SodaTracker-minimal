@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>{{ title }}</title>
+
+        <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+
+        <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+        <style>
+            .four-star {
+                background-color: #e6f0ff !important;
+            }
+
+            .five-star {
+                background-color: #fff3cd !important;
+            }
+        </style>
+    </head>
+
+    <body>
+        <h2>Gacha Pull History</h2>
+
+        <div id="starFilters">
+            <label><input type="checkbox" class="star-filter" value="3" checked /> 3 ★</label>
+            <label><input type="checkbox" class="star-filter" value="4" checked /> 4 ★</label>
+            <label><input type="checkbox" class="star-filter" value="5" checked /> 5 ★</label>
+        </div>
+
+        <p>Banner/acc: {{title}}</p>
+
+        <table id="pullsTable" class="display" style="width: 100%">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Time</th>
+                    <th>Name</th>
+                    <th>Banner</th>
+                    <th>Item Type</th>
+                    <th>Stars</th>
+                </tr>
+            </thead>
+        </table>
+
+        <script>
+            $(document).ready(function () {
+                // ⭐ Custom multi-star filter
+                $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+                    const selectedStars = $(".star-filter:checked")
+                        .map(function () {
+                            return this.value;
+                        })
+                        .get();
+
+                    const rowStar = data[5]; // star column index
+
+                    // If nothing checked → show all
+                    if (selectedStars.length === 0) return true;
+
+                    return selectedStars.includes(rowStar);
+                });
+
+                const table = $("#pullsTable").DataTable({
+                    ajax: {
+                        url: "/api/pulls",
+                        dataSrc: function (json) {
+                            // 🔢 Assign permanent descending numbers
+                            const total = json.data.length;
+
+                            json.data.forEach((row, index) => {
+                                row.no = total - index; // descending
+                            });
+
+                            return json.data;
+                        },
+                    },
+                    columns: [{ data: "no" }, { data: "time" }, { data: "name" }, { data: "banner" }, { data: "itemType" }, { data: "star" }],
+                    order: [[0, "desc"]],
+                    createdRow: function (row, data) {
+                        if (data.star === 5) {
+                            $(row).addClass("five-star");
+                        } else if (data.star === 4) {
+                            $(row).addClass("four-star");
+                        }
+                    },
+                });
+
+                // 🔄 Redraw on checkbox change
+                $(".star-filter").on("change", function () {
+                    table.draw();
+                });
+            });
+        </script>
+    </body>
+</html>

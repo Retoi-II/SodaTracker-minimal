@@ -1,0 +1,1 @@
+magick mogrify -path cropped -crop 640x285+420+300 *.png
