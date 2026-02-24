@@ -33,6 +33,7 @@ LIST OF CHARACTER
 "name": "ID_158", "star": 5,
 "name": "Springseek Coronis", "star": 5,
 "name": "Firenze", "star": 5,
+"name": "Wraith", "star": 5,
 
 LIST OF DISC
 "name": "Crisp Morning", "star": 3,
@@ -108,3 +109,5 @@ LIST OF DISC
 "name": "Ripples of Nostalgia", "star": 5,
 "name": "Summer Sanctuary", "star": 5,
 "name": "Fist of Courage", "star": 5,
+"name": "Veiled Dawn of Spring", "star": 5,
+"name": "Chronicles of Spring", "star": 5,
